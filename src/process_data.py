@@ -16,7 +16,6 @@ BOOTSTRAP_ITERATIONS = 5000
 
 
 def load_data():
-    """Load JSONL records into a DataFrame."""
     records = []
 
     with open(RAW_FILE, "r", encoding="utf-8") as file:
@@ -28,7 +27,6 @@ def load_data():
 
 
 def bootstrap_mean_ci(values, iterations=BOOTSTRAP_ITERATIONS):
-    """Calculate a bootstrap 95% confidence interval for the mean."""
     values = np.asarray(values, dtype=float)
 
     if len(values) == 0:
@@ -65,10 +63,8 @@ def process_data():
     if missing:
         raise ValueError(f"Missing columns: {missing}")
 
-    # Keep evaluation records only; exclude warm-up records.
     df = df[df["run_type"] == "evaluation"].copy()
 
-    # Convert metric columns to numeric values.
     numeric_columns = [
         "task_time_seconds",
         "task_success",
@@ -79,7 +75,6 @@ def process_data():
     for column in numeric_columns:
         df[column] = pd.to_numeric(df[column], errors="coerce")
 
-    # Remove incomplete or invalid rows.
     df = df.dropna(subset=required_columns)
 
     df = df[
