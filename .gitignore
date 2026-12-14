@@ -36,3 +36,16 @@ Thumbs.db
 
 # Benchmark logs
 results/*.log
+# LaTeX build artefacts (keep paper/main.pdf)
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.toc
+paper/IEEEtran.cls
+paper/IEEEtran.bst
+
+# Notebook / OS noise
+.ipynb_checkpoints/
+.DS_Store
